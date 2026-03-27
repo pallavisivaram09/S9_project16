@@ -1,0 +1,139 @@
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+overflow:hidden;
+font-family:"Poppins",sans-serif;
+}
+
+/* container */
+
+.container{
+position:relative;
+width:100vw;
+height:100vh;
+overflow:hidden;
+
+/* animated gradient background */
+
+background:linear-gradient(-45deg,#667eea,#764ba2,#ff758c,#42e695);
+background-size:400% 400%;
+animation:bgmove 12s ease infinite;
+}
+
+/* gradient animation */
+
+@keyframes bgmove{
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+}
+
+/* floating images */
+
+.floating-image{
+
+position:absolute;
+
+width:210px;
+height:210px;
+
+object-fit:cover;
+
+/* clean aesthetic shape */
+border-radius:30px;
+
+/* glass effect */
+
+background:rgba(255,255,255,0.2);
+padding:8px;
+backdrop-filter:blur(10px);
+
+/* shadow */
+
+box-shadow:0 15px 35px rgba(0,0,0,0.35);
+
+/* animations */
+
+animation:
+float 6s ease-in-out infinite alternate,
+shapeChange 9s ease-in-out infinite;
+
+transition:transform .5s ease, box-shadow .5s ease;
+
+}
+
+/* floating */
+
+@keyframes float{
+0%{transform:translateY(0px);}
+100%{transform:translateY(-40px);}
+}
+
+/* CLEAN SHAPE MORPH */
+
+@keyframes shapeChange{
+
+0%{
+border-radius:30px; /* rounded square */
+}
+
+33%{
+border-radius:50%; /* circle */
+}
+
+66%{
+border-radius:20% 80% 20% 80%; /* diamond feel */
+}
+
+100%{
+border-radius:30px;
+}
+
+}
+
+/* hover effect */
+
+.floating-image:hover{
+
+transform:scale(1.15) rotate(3deg);
+
+box-shadow:
+0 25px 50px rgba(0,0,0,0.6),
+0 0 25px rgba(255,255,255,0.8);
+
+z-index:10;
+
+}
+
+/* themes */
+
+.dark{
+background:linear-gradient(135deg,#141e30,#243b55);
+}
+
+.pastel{
+background:linear-gradient(135deg,#ffd1dc,#a1c4fd,#c2ffd8);
+}
+
+.sunset{
+background:linear-gradient(135deg,#ff7e5f,#feb47b);
+}
+
+.cyber{
+background:linear-gradient(135deg,#0f0c29,#302b63,#24243e);
+}
+
+/* responsive */
+
+@media(max-width:768px){
+
+.floating-image{
+width:150px;
+height:150px;
+}
+
+}
